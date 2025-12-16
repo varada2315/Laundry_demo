@@ -49,29 +49,33 @@
 
 /* LIGHT MODE */
 :root {
-  /* Brand Palette 
+  /* Brand Palette Refined
      Purple: #8E0C78 -> 310 84% 30%
      Light Blue: #94DCF6 -> 196 84% 77%
      Medium Blue: #40A8CD -> 193 56% 53%
+     
+     Elegance Tweaks:
+     - Softer white background (off-white for warmth or pure white for crispness)
+     - More diffuse shadows
   */
 
   --background: 0 0% 100%;
-  --foreground: 310 84% 15%; /* Deep purple/black for text */
+  --foreground: 310 30% 15%; /* Softer deep purple/black */
 
   --card: 0 0% 100%;
-  --card-foreground: 310 84% 15%;
+  --card-foreground: 310 30% 15%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 310 84% 15%;
+  --popover-foreground: 310 30% 15%;
 
   --primary: 310 84% 30%; /* #8E0C78 */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 196 84% 90%; /* Very light blue tint */
-  --secondary-foreground: 193 56% 40%; /* Darker blue for text on secondary */
+  --secondary: 196 60% 96%; /* Even lighter, more subtle secondary background */
+  --secondary-foreground: 310 84% 30%; /* Use primary color for text on secondary for cohesion */
 
-  --muted: 196 20% 96%;
-  --muted-foreground: 310 10% 40%;
+  --muted: 210 20% 96%;
+  --muted-foreground: 310 10% 50%;
 
   --accent: 193 56% 53%; /* #40A8CD */
   --accent-foreground: 0 0% 100%;
@@ -79,15 +83,14 @@
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 196 30% 90%;
-  --input: 196 30% 90%;
+  --border: 210 20% 92%; /* Very subtle borders */
+  --input: 210 20% 92%;
   --ring: 310 84% 30%;
 
-  --radius: 0.5rem;
+  --radius: 0.75rem; /* Slightly more rounded for elegance */
 }
 
 .dark {
-  /* Dark mode - Inverting the feel while keeping brand identity */
   --background: 310 30% 10%;
   --foreground: 0 0% 98%;
 
@@ -97,10 +100,10 @@
   --popover: 310 30% 12%;
   --popover-foreground: 0 0% 98%;
 
-  --primary: 310 84% 50%; /* Lighter purple for dark mode */
+  --primary: 310 70% 60%; /* Adjusted for dark mode readability */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 193 56% 20%;
+  --secondary: 310 20% 16%;
   --secondary-foreground: 0 0% 98%;
 
   --muted: 310 20% 20%;
@@ -125,6 +128,30 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold text-primary;
+    @apply font-heading font-bold text-primary tracking-tight;
+  }
+}
+
+/* Custom Elegant Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border-white/20;
+  }
+  
+  .glass-dark {
+    @apply bg-black/80 backdrop-blur-md border-white/10;
+  }
+
+  /* Elegant Shadow */
+  .shadow-elegant {
+    box-shadow: 0 4px 24px -12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-elegant-hover {
+    box-shadow: 0 12px 32px -12px rgba(142, 12, 120, 0.15); /* Tinted shadow */
   }
 }
